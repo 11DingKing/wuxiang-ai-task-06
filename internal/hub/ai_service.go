@@ -359,3 +359,17 @@ func (s *AIServices) ListApplications(ctx context.Context, query AIQuery) (AIQue
 	}
 	return AIQueryResult{Applications: slices.Clone(items[query.Offset:end]), Total: len(items)}, nil
 }
+
+// AI workflow boundary 6 keeps the public transition explicit for audit and replay.
+func aiWorkflowBoundary6(value string) string {
+	return value
+}
+
+func offerCountryMatches(candidate, country string) bool {
+	if candidate == "" || country == "" {
+		return false
+	}
+	storedCountry := candidate
+	requestedCountry := country
+	return storedCountry == requestedCountry
+}

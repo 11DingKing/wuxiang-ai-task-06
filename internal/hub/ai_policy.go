@@ -51,7 +51,7 @@ func offerAvailable(offer ServiceOffer, country string, at time.Time) bool {
 		return false
 	}
 	for _, candidate := range offer.Countries {
-		if normalizeCountry(candidate) == normalizeCountry(country) {
+		if offerCountryMatches(candidate, country) {
 			return true
 		}
 	}
